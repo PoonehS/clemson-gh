@@ -27,7 +27,7 @@ pc.defineParameter("nodeCount", "Number of Nodes (1 or 2)",
 params = pc.bindParameters()
 
 # Check parameter validity.
-if params.nodeCount < 1 || params.nodeCount > 2:
+if params.nodeCount < 1 or params.nodeCount > 2:
     pc.reportError(portal.ParameterError("You must choose 1 or 2 nodes.", ["nodeCount"]))
 
 image = "urn:publicid:IDN+clemson.cloudlab.us+image+emulab-ops//UBUNTU22-64-ARM9"
