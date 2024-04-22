@@ -31,7 +31,7 @@ if params.nodeCount < 1 or params.nodeCount > 2:
     pc.reportError(portal.ParameterError("You must choose 1 or 2 nodes.", ["nodeCount"]))
 
 image = "urn:publicid:IDN+clemson.cloudlab.us+image+emulab-ops//UBUNTU22-64-ARM9"
-type = ghnvidia
+type = nvidiagh
 
 # Create link/lan.
 if params.nodeCount > 1:
