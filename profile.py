@@ -31,7 +31,7 @@ if params.nodeCount < 1 or params.nodeCount > 2:
     pc.reportError(portal.ParameterError("You must choose 1 or 2 nodes.", ["nodeCount"]))
 
 image = "urn:publicid:IDN+clemson.cloudlab.us+image+emulab-ops//UBUNTU22-64-ARM9"
-type = nvidiagh
+ntype = "nvidiagh"
 
 # Create link/lan.
 if params.nodeCount > 1:
@@ -43,7 +43,8 @@ if params.nodeCount > 1:
 for i in range(params.nodeCount):
     name = "node" + str(i)
     node = request.RawPC(name)
-    node.disk_image = params.image
+    node.disk_image = image
+    node.hardware_type = ntype
 
     command = "sudo sh /local/repository/scripts/startup.sh"
     node.addService(pg.Execute(shell="sh", command=command))
