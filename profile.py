@@ -46,7 +46,7 @@ for i in range(params.nodeCount):
     node.disk_image = params.image
 
     command = "sudo sh /local/repository/scripts/startup.sh"
-    node.addService(pg.Execute(shell="sh", command))
+    node.addService(pg.Execute(shell="sh", command=command))
 
     # Add to lan
     if params.nodeCount > 1:
