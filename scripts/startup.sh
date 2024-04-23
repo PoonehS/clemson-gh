@@ -70,6 +70,7 @@ fi
 #
 # Need to reboot after this is done
 #
-#sudo reboot now
+sync
+reboot now
 
 exit 0
