@@ -1,10 +1,30 @@
 #!/bin/sh
+#
+# Install CUDA software ala:
+# https://docs.nvidia.com/grace-ubuntu-install-guide.pdf
+# Appendix A.
 
-kversion=6.5.0-1014-nvidia-64k
+# currently running kernel
+kcurrent=$(uname -r)
 
-# check that the correct kernel is before we load any NVIDIA packages
-if [ ! $(uname -r) = $kversion ]; then
-    echo "Must be running $kversion release not the current $(uname -r)!"
+# kernel + pkg that indicates there is no need to run this script
+targetkernel=6.5.0-1015-nvidia-64k
+targetpkg=cuda-toolkit-12.2
+
+# kernel + pkg that indicates we are running the necessary 6.5 HWE kernel
+basekernel=6.5.0-1015-nvidia-64k
+basepkg=linux-nvidia-64k-hwe-22.04
+
+# See if our script has already run or everything is already installed
+if [ $kcurrent = $targetkernel ] && dpkg -V $targetpkg >/dev/null 2>&1; then
+    echo "Already running the right kernel and Cuda packages installed."
+    exit 0
+fi
+
+# Otherwise the node should be running the 6.5 HWE kernel or the nvidia.ko
+# module loaded below will cause great grief! (CPU lockups)
+if [ ! $kcurrent = $basekernel ] || ! dpkg -V $basepkg >/dev/null 2>&1; then
+    echo "Must be running $basekernel kernel with $basepkg installed!"
     exit 1
 fi
 
@@ -18,6 +38,21 @@ if ! dpkg -V cuda-keyring >/dev/null 2>&1; then
 	echo "Could not install cuda-keyring!"
 	exit 1
     }
+fi
+
+# XXX Before the CUDA kernel modules get built, we need to make gcc-12 the
+# default compiler due to gcc-11 not recognizing "-fsanitize=shadow-call-stack"
+# which the modules get built with.
+gcc=gcc-11
+if [ -e /usr/bin/gcc ]; then
+    gcc=$(readlink /usr/bin/gcc)
+fi
+if [ $gcc != "gcc-12" ]; then
+    apt-get install gcc-12 -y || {
+	echo "Could not install gcc-12"
+	exit 1
+    }
+    update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-12 12
 fi
 
 if ! dpkg -V cuda-toolkit-12-2 >/dev/null 2>&1; then
