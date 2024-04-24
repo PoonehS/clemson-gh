@@ -43,11 +43,12 @@ fi
 # XXX Before the CUDA kernel modules get built, we need to make gcc-12 the
 # default compiler due to gcc-11 not recognizing "-fsanitize=shadow-call-stack"
 # which the modules get built with.
-gcc=gcc-11
+gcc=""
 if [ -e /usr/bin/gcc ]; then
-    gcc=$(readlink /usr/bin/gcc)
+    gcc=$(/usr/bin/gcc -v 2>&1 | grep '^gcc version 12')
 fi
-if [ $gcc != "gcc-12" ]; then
+if [ -z "$gcc" ]; then
+    apt-get update
     apt-get install -y gcc-12 || {
 	echo "Could not install gcc-12"
 	exit 1
