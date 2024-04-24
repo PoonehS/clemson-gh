@@ -48,7 +48,7 @@ if [ -e /usr/bin/gcc ]; then
     gcc=$(readlink /usr/bin/gcc)
 fi
 if [ $gcc != "gcc-12" ]; then
-    apt-get install gcc-12 -y || {
+    apt-get install -y gcc-12 || {
 	echo "Could not install gcc-12"
 	exit 1
     }
@@ -57,11 +57,11 @@ fi
 
 if ! dpkg -V cuda-toolkit-12-2 >/dev/null 2>&1; then
     apt-get update
-    apt-get install cuda-toolkit-12-2 -y || {
+    apt-get install -y cuda-toolkit-12-2 || {
 	echo "Could not install cuda-toolkit!"
 	exit 1
     }
-    apt-get install nvidia-kernel-open-535 cuda-drivers-535 -y || {
+    apt-get install -y nvidia-kernel-open-535 cuda-drivers-535 || {
 	echo "Could not install nvidia kernel or Cuda drivers!"
 	exit 1
     }
