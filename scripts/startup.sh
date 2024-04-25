@@ -66,12 +66,12 @@ if ! dpkg -V cuda-toolkit-12-2 >/dev/null 2>&1; then
 	echo "Could not install nvidia kernel or Cuda drivers!"
 	exit 1
     }
-fi
 
-#
-# Need to reboot after this is done
-#
-sync
-reboot now
+    #
+    # Need to reboot after this is done
+    #
+    sync
+    reboot now
+fi
 
 exit 0
