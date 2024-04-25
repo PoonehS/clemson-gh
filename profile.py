@@ -1,6 +1,6 @@
 """Allocate one or both NVIDIA Grace Hopper nodes. This profile installs the
 Cloudlab base Ubuntu22 image for these nodes (which includes the NVIDIA 64K
-Linux 6.5 kernel) and installs the NVIDIA GPU driver and CUDA toolkit as
+Linux 6.5 kernel) and optionally, the NVIDIA GPU driver and CUDA toolkit as
 described in: https://docs.nvidia.com/grace-ubuntu-install-guide.pdf.
 """
 
@@ -22,6 +22,13 @@ pc.defineParameter("nodeCount", "Number of Nodes (1 or 2)",
                    portal.ParameterType.INTEGER, 1,
                    longDescription="If you specify more then one node, " +
                    "they will be put in a LAN for you.")
+
+# Install recommened NVIDIA software packages for GH
+pc.defineParameter("nvidiasw", "Install NVIDIA CUDA software",
+                   portal.ParameterType.BOOLEAN, True,
+                   longDescription="Installs the NVIDIA recommended GPU " +
+                   "driver and CUDA toolkit for the Grace Hopper. " +
+                   "(Reboots the machine after install.)")
 
 # Retrieve the values the user specifies during instantiation.
 params = pc.bindParameters()
@@ -46,8 +53,10 @@ for i in range(params.nodeCount):
     node.disk_image = image
     node.hardware_type = ntype
 
-    command = "sudo sh /local/repository/scripts/startup.sh"
-    node.addService(pg.Execute(shell="sh", command=command))
+    if params.nvidiasw:
+        command = "sudo sh /local/repository/scripts/startup.sh"
+        node.addService(pg.Execute(shell="sh", command=command))
+        pass
 
     # Add to lan
     if params.nodeCount > 1:
