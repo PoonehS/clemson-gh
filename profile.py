@@ -41,10 +41,13 @@ image = "urn:publicid:IDN+clemson.cloudlab.us+image+emulab-ops//UBUNTU22-64-ARM9
 ntype = "nvidiagh"
 
 # Create link/lan.
+# if params.nodeCount > 1:
+#     link = request.Link()
+#     lan.best_effort = True
+#     pass
 if params.nodeCount > 1:
     link = request.Link()
-    lan.best_effort = True
-    pass
+    link.best_effort = True
 
 # Process nodes, adding to link.
 for i in range(params.nodeCount):
